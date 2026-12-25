@@ -595,7 +595,54 @@
     <p class="text-slate-400 mb-2">Contact: <strong class="text-white">Prakash</strong> | Call / WhatsApp: <a href="https://wa.me/919940155815" class="text-emerald-400 hover:underline font-bold">9940155815</a></p>
     <p class="text-slate-500 mb-3">Timings: Mon – Sun (08:00 AM – 09:00 PM)</p>
     <p class="text-slate-600">3x PS5 Systems • 1x PS2 Classic Setup</p>
+    <button type="button" onclick="openAdminDashboard()" class="mt-5 px-4 py-2 rounded-lg border border-slate-700 text-slate-400 hover:text-neonCyan hover:border-neonCyan text-xs font-orbitron">ADMIN</button>
   </footer>
+
+  <!-- ADMIN: Register Booking + Revenue History -->
+  <section id="adminDashboard" class="hidden py-12 px-4 max-w-6xl mx-auto border-t border-slate-700">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div><p class="text-neonCyan text-xs font-orbitron">SP GAME CITY</p><h2 class="text-2xl sm:text-3xl font-russo">ADMIN DASHBOARD</h2></div>
+      <button onclick="closeAdminDashboard()" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm">Close</button>
+    </div>
+    <div class="bg-brandCard border border-slate-800 rounded-2xl p-4 sm:p-6 mb-6">
+      <h3 class="font-orbitron text-neonYellow mb-4">REVENUE SUMMARY</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-black/40 p-4"><p class="text-slate-400 text-xs">TOTAL REVENUE</p><p id="adminTotalRevenue" class="text-2xl text-neonGreen font-orbitron">₹0</p></div>
+        <div class="rounded-xl bg-black/40 p-4"><p class="text-slate-400 text-xs">TOTAL BOOKINGS</p><p id="adminTotalBookings" class="text-2xl text-white font-orbitron">0</p></div>
+        <div class="rounded-xl bg-black/40 p-4"><p class="text-slate-400 text-xs">PAID BOOKINGS</p><p id="adminPaidBookings" class="text-2xl text-white font-orbitron">0</p></div>
+      </div>
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <select id="revenueFilterType" onchange="renderAdminDashboard()" class="bg-black border border-slate-700 rounded-lg p-3 text-white"><option value="all">All Dates</option><option value="date">Date</option><option value="month">Month</option><option value="year">Year</option><option value="custom">Custom Range</option></select>
+        <input id="revenueFilterDate" type="date" onchange="renderAdminDashboard()" class="hidden bg-black border border-slate-700 rounded-lg p-3 text-white" />
+        <input id="revenueFilterMonth" type="month" onchange="renderAdminDashboard()" class="hidden bg-black border border-slate-700 rounded-lg p-3 text-white" />
+        <input id="revenueFilterYear" type="number" min="2000" max="2100" placeholder="Year e.g. 2026" onchange="renderAdminDashboard()" class="hidden bg-black border border-slate-700 rounded-lg p-3 text-white" />
+        <div id="revenueCustomRange" class="hidden sm:col-span-2 grid grid-cols-2 gap-2"><input id="revenueFrom" type="date" onchange="renderAdminDashboard()" class="min-w-0 bg-black border border-slate-700 rounded-lg p-3 text-white"/><input id="revenueTo" type="date" onchange="renderAdminDashboard()" class="min-w-0 bg-black border border-slate-700 rounded-lg p-3 text-white"/></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1 bg-brandCard border border-slate-800 rounded-2xl p-5">
+        <h3 class="font-orbitron text-neonYellow mb-4">REGISTER BOOKING</h3>
+        <form id="adminBookingForm" onsubmit="registerAdminBooking(event)" class="space-y-3">
+          <input id="adminCustName" required placeholder="Customer name" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminCustPhone" placeholder="Mobile number" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminBookingDate" type="date" required class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminBookingTime" type="time" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminGame" placeholder="Game" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminStation" placeholder="Console / Station" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminDuration" placeholder="Duration (e.g. 60 mins)" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <input id="adminAmount" type="number" min="0" step="1" required placeholder="Amount ₹" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"/>
+          <select id="adminPaymentStatus" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-white"><option value="paid">Paid</option><option value="pending">Payment Pending</option></select>
+          <button class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-lg p-3">Save Booking</button>
+        </form>
+      </div>
+      <div class="lg:col-span-2 bg-brandCard border border-slate-800 rounded-2xl p-5 overflow-hidden">
+        <div class="flex items-center justify-between gap-2 mb-4"><h3 class="font-orbitron text-neonYellow">REVENUE HISTORY / REGISTER BOOK</h3><button onclick="renderAdminDashboard()" class="text-xs text-neonCyan">Refresh</button></div>
+        <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-slate-400 border-b border-slate-700"><tr><th class="p-2">Date</th><th class="p-2">Customer</th><th class="p-2">Game / Station</th><th class="p-2">Amount</th><th class="p-2">Status</th><th class="p-2">Action</th></tr></thead><tbody id="adminBookingsTable"></tbody></table></div>
+        <p id="adminEmptyState" class="hidden text-center text-slate-500 py-8">No bookings found for this filter.</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 mt-5">Bookings are saved only in this browser/device. Revenue is counted only for bookings marked Paid. WhatsApp messages sent before this update are not imported automatically.</p>
+  </section>
 
   <script>
     // 97 Master Catalog Game List
@@ -1021,6 +1068,9 @@
       const players = document.getElementById('playerCount').value;
       const duration = document.getElementById('durationSelect').value;
       const price = calculatePrice();
+      const savedBookings = getSavedBookings();
+      savedBookings.push({ id: Date.now().toString(), name, phone, date, time: slot, game, station, players, duration: `${duration} mins`, amount: price, paymentStatus: "pending", source: "website", createdAt: new Date().toISOString() });
+      saveBookings(savedBookings);
 
       const message = `*👑 SP GAME CITY - NEW SLOT BOOKING*%0A` +
                       `----------------------------------%0A` +
@@ -1038,6 +1088,96 @@
 
       const whatsappNumber = "919940155815";
       window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    }
+
+    // Local browser storage for bookings and revenue register.
+    const SP_BOOKINGS_KEY = "spGameCityBookings_v1";
+    const SP_ADMIN_PIN_KEY = "spGameCityAdminPin_v1";
+    function getSavedBookings() {
+      try { return JSON.parse(localStorage.getItem(SP_BOOKINGS_KEY) || "[]"); } catch (e) { return []; }
+    }
+    function saveBookings(rows) { localStorage.setItem(SP_BOOKINGS_KEY, JSON.stringify(rows)); }
+
+    function openAdminDashboard() {
+      let pin = localStorage.getItem(SP_ADMIN_PIN_KEY);
+      if (!pin) {
+        const firstPin = prompt("Create an Admin PIN (4 or more digits). Keep it private:");
+        if (!firstPin || firstPin.trim().length < 4) { alert("Admin PIN must contain at least 4 characters."); return; }
+        const confirmPin = prompt("Confirm your Admin PIN:");
+        if (firstPin !== confirmPin) { alert("PIN does not match. Try again."); return; }
+        localStorage.setItem(SP_ADMIN_PIN_KEY, firstPin);
+        pin = firstPin;
+      }
+      const entered = prompt("Enter Admin PIN:");
+      if (entered !== pin) { alert("Incorrect Admin PIN."); return; }
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      document.getElementById("adminBookingDate").value = new Date().toISOString().slice(0,10);
+      renderAdminDashboard();
+      document.getElementById("adminDashboard").scrollIntoView({behavior:"smooth"});
+    }
+    function closeAdminDashboard() { document.getElementById("adminDashboard").classList.add("hidden"); }
+
+    function registerAdminBooking(event) {
+      event.preventDefault();
+      const rows = getSavedBookings();
+      rows.push({
+        id: Date.now().toString(), name: document.getElementById("adminCustName").value.trim(),
+        phone: document.getElementById("adminCustPhone").value.trim(), date: document.getElementById("adminBookingDate").value,
+        time: document.getElementById("adminBookingTime").value, game: document.getElementById("adminGame").value.trim(),
+        station: document.getElementById("adminStation").value.trim(), duration: document.getElementById("adminDuration").value.trim(),
+        amount: Number(document.getElementById("adminAmount").value), paymentStatus: document.getElementById("adminPaymentStatus").value,
+        source: "admin", createdAt: new Date().toISOString()
+      });
+      saveBookings(rows);
+      document.getElementById("adminBookingForm").reset();
+      document.getElementById("adminBookingDate").value = new Date().toISOString().slice(0,10);
+      renderAdminDashboard();
+      alert("Booking saved successfully.");
+    }
+
+    function getFilteredAdminBookings() {
+      const rows = getSavedBookings();
+      const type = document.getElementById("revenueFilterType").value;
+      const date = document.getElementById("revenueFilterDate").value;
+      const month = document.getElementById("revenueFilterMonth").value;
+      const year = document.getElementById("revenueFilterYear").value;
+      const from = document.getElementById("revenueFrom").value;
+      const to = document.getElementById("revenueTo").value;
+      return rows.filter(row => {
+        if (type === "date") return !date || row.date === date;
+        if (type === "month") return !month || (row.date || "").startsWith(month);
+        if (type === "year") return !year || (row.date || "").startsWith(year + "-");
+        if (type === "custom") return (!from || row.date >= from) && (!to || row.date <= to);
+        return true;
+      }).sort((a,b) => (b.date || "").localeCompare(a.date || "") || (b.id || "").localeCompare(a.id || ""));
+    }
+
+    function renderAdminDashboard() {
+      const type = document.getElementById("revenueFilterType").value;
+      ["revenueFilterDate","revenueFilterMonth","revenueFilterYear","revenueCustomRange"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      const show = {date:"revenueFilterDate",month:"revenueFilterMonth",year:"revenueFilterYear",custom:"revenueCustomRange"}[type];
+      if (show) document.getElementById(show).classList.remove("hidden");
+      const rows = getFilteredAdminBookings();
+      const paid = rows.filter(row => row.paymentStatus === "paid");
+      const revenue = paid.reduce((sum,row) => sum + (Number(row.amount) || 0), 0);
+      document.getElementById("adminTotalRevenue").textContent = "₹" + revenue.toLocaleString("en-IN");
+      document.getElementById("adminTotalBookings").textContent = rows.length;
+      document.getElementById("adminPaidBookings").textContent = paid.length;
+      const tbody = document.getElementById("adminBookingsTable");
+      tbody.innerHTML = "";
+      document.getElementById("adminEmptyState").classList.toggle("hidden", rows.length !== 0);
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-slate-800 text-slate-200";
+        const values = [row.date || "—", row.name || "—", [row.game,row.station].filter(Boolean).join(" / ") || "—", "₹" + (Number(row.amount)||0).toLocaleString("en-IN"), row.paymentStatus === "paid" ? "Paid" : "Pending"];
+        values.forEach(value => { const td=document.createElement("td"); td.className="p-2 whitespace-nowrap"; td.textContent=value; tr.appendChild(td); });
+        const action = document.createElement("td"); action.className="p-2 whitespace-nowrap";
+        const toggle = document.createElement("button"); toggle.className="text-neonCyan mr-3"; toggle.textContent=row.paymentStatus === "paid" ? "Mark Pending" : "Mark Paid";
+        toggle.onclick=()=>{ const all=getSavedBookings(); const item=all.find(x=>x.id===row.id); if(item){item.paymentStatus=item.paymentStatus === "paid" ? "pending" : "paid";saveBookings(all);renderAdminDashboard();} };
+        const del = document.createElement("button"); del.className="text-red-400"; del.textContent="Delete";
+        del.onclick=()=>{if(confirm("Delete this booking?")){saveBookings(getSavedBookings().filter(x=>x.id!==row.id));renderAdminDashboard();}};
+        action.append(toggle,del); tr.appendChild(action); tbody.appendChild(tr);
+      });
     }
 
     window.onload = function() {
